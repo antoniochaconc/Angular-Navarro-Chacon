@@ -1,0 +1,350 @@
+:root {
+  --bg: #0f1219;
+  --surface: #171d29;
+  --surface-2: #202838;
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #ef4444;
+  --primary-hover: #f87171;
+  --yellow: #facc15;
+  --sky: #38bdf8;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.14), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contenedor {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.cabecera {
+  background: rgba(15, 18, 25, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-bottom: 2rem;
+}
+
+.cabecera-interior {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca-pokeball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--primary) 50%, #f8fafc 50%);
+  border: 2px solid #0f1219;
+  color: #0f1219;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.marca h1 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+}
+
+.marca p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.nav-link.activo {
+  color: var(--text);
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.badge-fav {
+  padding: 0.44rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.badge-fav strong {
+  color: var(--yellow);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.alerta-error {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.48);
+  color: #fecaca;
+  margin-bottom: 1.25rem;
+}
+
+.buscador-form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.campo {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.campo input:focus {
+  border-color: var(--primary);
+}
+
+.campo-error {
+  margin: 0.55rem 0 0;
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.btn {
+  padding: 0.68rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secundario {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-favorito {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-favorito.activo {
+  background: rgba(250, 204, 21, 0.15);
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.grid-pokemon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.15rem;
+}
+
+.tarjeta-poke {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-poke:hover {
+  transform: translateY(-2px);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.poke-img-box {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12), var(--surface-2));
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  min-height: 130px;
+}
+
+.poke-img-box img {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+}
+
+.poke-numero {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.poke-nombre {
+  margin: 0.1rem 0 0.4rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.18rem;
+  text-transform: capitalize;
+}
+
+.tipos {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip-tipo {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--sky);
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.tarjeta-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 2.4rem 1.2rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.stat-fila {
+  margin-bottom: 0.65rem;
+}
+
+.stat-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.stat-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--yellow));
+}
+
+@media (max-width: 720px) {
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecera-interior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
