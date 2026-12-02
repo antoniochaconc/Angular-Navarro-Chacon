@@ -1,0 +1,32 @@
+<article class="tarjeta-poke">
+  <div>
+    <div class="poke-img-box">
+      @if (pokemon().imagen) {
+        <img [src]="pokemon().imagen" [alt]="pokemon().nombre" loading="lazy" />
+      } @else {
+        <span>Sin imagen</span>
+      }
+    </div>
+
+    <div style="margin-top: 0.75rem">
+      <span class="poke-numero">#{{ pokemon().id }}</span>
+      <h3 class="poke-nombre">{{ pokemon().nombre }}</h3>
+      <div class="tipos">
+        @for (tipo of pokemon().tipos; track tipo) {
+          <span class="chip-tipo">{{ tipo }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="tarjeta-acciones">
+    <button
+      type="button"
+      class="btn btn-favorito"
+      [class.activo]="esFavorito()"
+      (click)="alPulsarFavorito()"
+    >
+      {{ esFavorito() ? '★ Favorito' : '☆ Favorito' }}
+    </button>
+  </div>
+</article>

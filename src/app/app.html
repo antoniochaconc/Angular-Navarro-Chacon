@@ -1,0 +1,11 @@
+<app-cabecera-pokedex [totalFavoritos]="favoritosService.totalFavoritos()" />
+
+<main class="contenedor">
+  @if (favoritosService.errorAlmacenamiento()) {
+    <div class="alerta-error" role="alert">
+      {{ favoritosService.errorAlmacenamiento() }}
+    </div>
+  }
+
+  <router-outlet />
+</main>

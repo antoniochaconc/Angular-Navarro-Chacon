@@ -1,0 +1,15 @@
+@if (pokemones().length === 0) {
+  <div class="estado-vacio">
+    <p>{{ mensajeVacio() }}</p>
+  </div>
+} @else {
+  <div class="grid-pokemon">
+    @for (pokemon of pokemones(); track pokemon.id) {
+      <app-tarjeta-pokemon
+        [pokemon]="pokemon"
+        [esFavorito]="esFavorito(pokemon.id)"
+        (toggleFavorito)="toggleFavorito.emit($event)"
+      />
+    }
+  </div>
+}

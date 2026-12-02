@@ -1,0 +1,28 @@
+<header class="cabecera">
+  <div class="cabecera-interior">
+    <a routerLink="/" class="marca">
+      <span class="marca-pokeball">PK</span>
+      <div>
+        <h1>PokéDex Explorer</h1>
+        <p>Buscador de Pokémon · Navarro &amp; Chacón</p>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a
+        routerLink="/"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Buscador
+      </a>
+    </nav>
+
+    <div class="nav-links">
+      <span class="badge-fav">
+        Favoritos: <strong>{{ totalFavoritos() }}</strong>
+      </span>
+    </div>
+  </div>
+</header>

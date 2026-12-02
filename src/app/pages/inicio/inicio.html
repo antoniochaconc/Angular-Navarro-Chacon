@@ -1,0 +1,20 @@
+<section>
+  @if (errorApi()) {
+    <div class="alerta-error" role="alert">
+      {{ errorApi() }}
+    </div>
+  }
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <p>Cargando Pokémon desde PokéAPI...</p>
+    </div>
+  } @else {
+    <app-lista-pokemon
+      [pokemones]="pokemones()"
+      [favoritosIds]="favoritosIds()"
+      mensajeVacio="No se encontraron Pokémon."
+      (toggleFavorito)="onToggleFavorito($event)"
+    />
+  }
+</section>
