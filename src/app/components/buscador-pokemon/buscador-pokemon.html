@@ -1,0 +1,22 @@
+<section class="panel" aria-label="Buscador de Pokémon">
+  <form class="buscador-form" (ngSubmit)="alEnviar()" novalidate>
+    <div class="campo">
+      <label for="nombre-pokemon">Buscar Pokémon por nombre o número *</label>
+      <input
+        id="nombre-pokemon"
+        type="text"
+        [formControl]="nombreControl"
+        placeholder="Ej. pikachu, charizard, gengar, 25..."
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primario">Buscar</button>
+    <button type="button" class="btn btn-secundario" (click)="alRestablecer()">
+      Ver iniciales
+    </button>
+  </form>
+
+  @if (errorFormulario()) {
+    <p class="campo-error">{{ errorFormulario() }}</p>
+  }
+</section>

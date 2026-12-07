@@ -1,4 +1,9 @@
 <section>
+  <app-buscador-pokemon
+    (buscar)="buscarPorNombre($event)"
+    (restablecer)="cargarIniciales()"
+  />
+
   @if (errorApi()) {
     <div class="alerta-error" role="alert">
       {{ errorApi() }}
@@ -7,13 +12,13 @@
 
   @if (cargando()) {
     <div class="estado-vacio">
-      <p>Cargando Pokémon desde PokéAPI...</p>
+      <p>Consultando PokéAPI...</p>
     </div>
   } @else {
     <app-lista-pokemon
       [pokemones]="pokemones()"
       [favoritosIds]="favoritosIds()"
-      mensajeVacio="No se encontraron Pokémon."
+      mensajeVacio="No se encontraron Pokémon que coincidan con la búsqueda."
       (toggleFavorito)="onToggleFavorito($event)"
     />
   }
