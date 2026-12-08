@@ -1,0 +1,75 @@
+<section>
+  <div style="margin-bottom: 1rem">
+    <a routerLink="/" class="btn btn-secundario">← Volver al buscador</a>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <p>Cargando ficha del Pokémon...</p>
+    </div>
+  } @else if (error()) {
+    <div class="alerta-error" role="alert">
+      {{ error() }}
+    </div>
+  } @else if (pokemon(); as poke) {
+    <article class="panel detalle-grid">
+      <div class="poke-img-box" style="min-height: 220px">
+        @if (poke.imagen) {
+          <img
+            [src]="poke.imagen"
+            [alt]="poke.nombre"
+            style="width: 170px; height: 170px"
+          />
+        }
+      </div>
+
+      <div>
+        <span class="poke-numero">#{{ poke.id }}</span>
+        <h2 class="poke-nombre" style="font-size: 1.9rem">{{ poke.nombre }}</h2>
+
+        <div class="tipos" style="margin-bottom: 1rem">
+          @for (tipo of poke.tipos; track tipo) {
+            <span class="chip-tipo">{{ tipo }}</span>
+          }
+        </div>
+
+        <p style="color: var(--muted)">
+          Altura: <strong>{{ poke.altura }} m</strong> · Peso:
+          <strong>{{ poke.peso }} kg</strong>
+        </p>
+
+        <p style="color: var(--muted)">
+          Habilidades:
+          <strong>{{ poke.habilidades.join(', ') }}</strong>
+        </p>
+
+        <div style="margin: 1.1rem 0">
+          <button
+            type="button"
+            class="btn btn-favorito"
+            [class.activo]="esFavorito()"
+            (click)="toggleFavorito()"
+          >
+            {{ esFavorito() ? '★ Guardado en favoritos' : '☆ Añadir a favoritos' }}
+          </button>
+        </div>
+
+        <h3>Estadísticas base</h3>
+        @for (stat of poke.estadisticas; track stat.nombre) {
+          <div class="stat-fila">
+            <div style="display: flex; justify-content: space-between; font-size: 0.88rem">
+              <span style="text-transform: capitalize">{{ stat.nombre }}</span>
+              <strong>{{ stat.valor }}</strong>
+            </div>
+            <div class="stat-barra">
+              <div
+                class="stat-relleno"
+                [style.width.%]="stat.valor > 150 ? 100 : (stat.valor / 150) * 100"
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  }
+</section>

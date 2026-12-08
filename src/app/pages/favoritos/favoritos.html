@@ -1,0 +1,12 @@
+<section>
+  <h2 style="margin-top: 0">
+    Mis Pokémon favoritos ({{ favoritosService.totalFavoritos() }})
+  </h2>
+
+  <app-lista-pokemon
+    [pokemones]="favoritosService.favoritos()"
+    [favoritosIds]="favoritosIds()"
+    mensajeVacio="Aún no has marcado ningún Pokémon como favorito."
+    (toggleFavorito)="onToggleFavorito($event)"
+  />
+</section>

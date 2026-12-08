@@ -28,5 +28,13 @@
     >
       {{ esFavorito() ? '★ Favorito' : '☆ Favorito' }}
     </button>
+
+    <a
+      [routerLink]="['/pokemon', pokemon().nombre]"
+      class="btn btn-secundario"
+      style="padding: 0.45rem 0.75rem; font-size: 0.85rem"
+    >
+      Ver ficha
+    </a>
   </div>
 </article>
