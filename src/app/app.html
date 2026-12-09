@@ -1,11 +1,14 @@
+<!-- Cabecera fija: recibe por @Input (signal input) el número total de favoritos -->
 <app-cabecera-pokedex [totalFavoritos]="favoritosService.totalFavoritos()" />
 
 <main class="contenedor">
+  <!-- Si ocurre algún error al leer/guardar en localStorage, se muestra esta alerta -->
   @if (favoritosService.errorAlmacenamiento()) {
     <div class="alerta-error" role="alert">
       {{ favoritosService.errorAlmacenamiento() }}
     </div>
   }
 
+  <!-- Punto de montaje donde Angular Router carga la página correspondiente a la URL actual -->
   <router-outlet />
 </main>

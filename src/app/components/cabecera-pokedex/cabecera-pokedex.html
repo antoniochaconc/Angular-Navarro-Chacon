@@ -8,6 +8,7 @@
       </div>
     </a>
 
+    <!-- Navegación SPA: routerLink cambia de vista sin recargar; exact: true evita que '/' quede activo en '/favoritos' -->
     <nav class="nav-links" aria-label="Navegación principal">
       <a
         routerLink="/"
@@ -23,6 +24,7 @@
     </nav>
 
     <div class="nav-links">
+      <!-- Muestra el valor reactivo del input totalFavoritos() -->
       <span class="badge-fav">
         Favoritos: <strong>{{ totalFavoritos() }}</strong>
       </span>

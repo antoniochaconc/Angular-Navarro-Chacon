@@ -2,6 +2,7 @@
   <div>
     <div class="poke-img-box">
       @if (pokemon().imagen) {
+        <!-- Enlace de propiedades [src] y [alt] + carga diferida (lazy) para mejorar el rendimiento -->
         <img [src]="pokemon().imagen" [alt]="pokemon().nombre" loading="lazy" />
       } @else {
         <span>Sin imagen</span>
@@ -20,6 +21,7 @@
   </div>
 
   <div class="tarjeta-acciones">
+    <!-- [class.activo] añade la clase CSS 'activo' cuando esFavorito() es true -->
     <button
       type="button"
       class="btn btn-favorito"
@@ -29,6 +31,7 @@
       {{ esFavorito() ? '★ Favorito' : '☆ Favorito' }}
     </button>
 
+    <!-- Navega a la ruta dinámica /pokemon/:name pasando el nombre del Pokémon -->
     <a
       [routerLink]="['/pokemon', pokemon().nombre]"
       class="btn btn-secundario"

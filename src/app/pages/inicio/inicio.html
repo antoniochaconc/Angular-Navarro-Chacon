@@ -1,15 +1,18 @@
 <section>
+  <!-- Componente buscador: escucha sus eventos (buscar) y (restablecer) -->
   <app-buscador-pokemon
     (buscar)="buscarPorNombre($event)"
     (restablecer)="cargarIniciales()"
   />
 
+  <!-- Alerta si la petición a PokéAPI devuelve un error -->
   @if (errorApi()) {
     <div class="alerta-error" role="alert">
       {{ errorApi() }}
     </div>
   }
 
+  <!-- Muestra un mensaje de carga mientras llegan los datos o la lista de tarjetas al terminar -->
   @if (cargando()) {
     <div class="estado-vacio">
       <p>Consultando PokéAPI...</p>

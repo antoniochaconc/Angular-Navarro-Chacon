@@ -3,6 +3,7 @@
     <a routerLink="/" class="btn btn-secundario">← Volver al buscador</a>
   </div>
 
+  <!-- Control de estados de la petición HTTP: cargando, error o ficha completa (alias 'as poke') -->
   @if (cargando()) {
     <div class="estado-vacio">
       <p>Cargando ficha del Pokémon...</p>
@@ -55,6 +56,7 @@
         </div>
 
         <h3>Estadísticas base</h3>
+        <!-- Recorre las estadísticas y calcula el porcentaje de ancho de cada barra (máximo visual 150) -->
         @for (stat of poke.estadisticas; track stat.nombre) {
           <div class="stat-fila">
             <div style="display: flex; justify-content: space-between; font-size: 0.88rem">

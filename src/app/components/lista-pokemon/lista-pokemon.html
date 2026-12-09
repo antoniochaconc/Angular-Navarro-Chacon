@@ -1,9 +1,11 @@
+<!-- Si la lista está vacía muestra el mensaje personalizado; si no, recorre los Pokémon -->
 @if (pokemones().length === 0) {
   <div class="estado-vacio">
     <p>{{ mensajeVacio() }}</p>
   </div>
 } @else {
   <div class="grid-pokemon">
+    <!-- @for con track pokemon.id optimiza el renderizado del DOM al identificar cada tarjeta de forma única -->
     @for (pokemon of pokemones(); track pokemon.id) {
       <app-tarjeta-pokemon
         [pokemon]="pokemon"

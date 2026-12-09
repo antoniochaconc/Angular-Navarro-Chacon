@@ -1,7 +1,9 @@
 <section class="panel" aria-label="Buscador de Pokémon">
+  <!-- (ngSubmit) intercepta el envío del formulario y novalidate desactiva la validación nativa del navegador -->
   <form class="buscador-form" (ngSubmit)="alEnviar()" novalidate>
     <div class="campo">
       <label for="nombre-pokemon">Buscar Pokémon por nombre o número *</label>
+      <!-- [formControl] enlaza este input con el FormControl reactivo de TypeScript -->
       <input
         id="nombre-pokemon"
         type="text"
@@ -16,6 +18,7 @@
     </button>
   </form>
 
+  <!-- Muestra el mensaje de validación si el formulario tiene errores -->
   @if (errorFormulario()) {
     <p class="campo-error">{{ errorFormulario() }}</p>
   }

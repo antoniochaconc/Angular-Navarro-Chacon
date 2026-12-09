@@ -3,6 +3,7 @@
     Mis Pokémon favoritos ({{ favoritosService.totalFavoritos() }})
   </h2>
 
+  <!-- Reutiliza app-lista-pokemon pasándole la señal de favoritos y un mensaje personalizado si está vacía -->
   <app-lista-pokemon
     [pokemones]="favoritosService.favoritos()"
     [favoritosIds]="favoritosIds()"
